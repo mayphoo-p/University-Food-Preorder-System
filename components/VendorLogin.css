@@ -1,0 +1,639 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =====================================
+   PAGE BACKGROUND
+===================================== */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  padding: 20px;
+}
+
+/* =====================================
+   BACKGROUND OVERLAY
+===================================== */
+
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.12);
+  z-index: 1;
+}
+
+/* =====================================
+   MAIN FRONT CARD
+===================================== */
+
+.auth-container {
+  width: 900px;
+  height: 540px;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  border-radius: 22px;
+  z-index: 2;
+  background: transparent;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+}
+
+/* =====================================
+   INFORMATION PANEL
+===================================== */
+
+.info-panel {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 45px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 77, 0, 0.72),
+    rgba(255, 100, 30, 0.62)
+  );
+  color: white;
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 3;
+}
+
+/* =====================================
+   FORM PANEL
+===================================== */
+
+.form-panel {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 2;
+}
+
+/* =====================================
+   REGISTER MODE
+===================================== */
+
+.register-mode .info-panel {
+  transform: translateX(100%);
+}
+
+.register-mode .form-panel {
+  transform: translateX(-100%);
+}
+
+/* =====================================
+   INFORMATION CONTENT
+===================================== */
+
+.info-content {
+  max-width: 390px;
+}
+
+.info-content h1 {
+  font-size: 32px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.info-content h2 {
+  font-size: 22px;
+  margin: 5px 0 25px;
+}
+
+.info-content p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.food-icon {
+  width: 58px;
+  height: 58px;
+  background: white;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 22px;
+}
+
+.features {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* =====================================
+   FORM CONTENT
+===================================== */
+
+.form-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% - 75px);
+  max-width: 370px;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 0.45s ease,
+    transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 5;
+}
+
+/* =====================================
+   FORM ANIMATION
+===================================== */
+
+.show-form {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.hide-form {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-150%, -50%);
+}
+
+.register-content.hide-form {
+  transform: translate(50%, -50%);
+}
+
+/* =====================================
+   FORM HEADINGS
+===================================== */
+
+.form-content h1 {
+  font-size: 28px;
+  margin: 0 0 5px;
+  color: #222;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #777;
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+
+/* =====================================
+   LABELS
+===================================== */
+
+.form-content form > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+/* =====================================
+   INPUTS
+===================================== */
+
+.form-content input[type="text"],
+.form-content input[type="email"],
+.form-content input[type="password"] {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 11px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-content input::placeholder {
+  color: #aaa;
+}
+
+.form-content input:focus {
+  border-color: #ff4d00;
+  box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.08);
+}
+
+/* =====================================
+   PASSWORD
+===================================== */
+
+.password-box {
+  width: 100%;
+  position: relative;
+  margin-bottom: 11px;
+}
+
+.password-box input {
+  margin-bottom: 0 !important;
+  padding-right: 58px !important;
+}
+
+.password-box button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #e54b1b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.password-box button:hover {
+  color: #ff3d00;
+}
+
+/* =====================================
+   ROLE
+===================================== */
+
+.role-container {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.role-option {
+  flex: 1;
+  height: 40px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #555;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.role-option:hover {
+  border-color: #ff4d00;
+}
+
+.role-option input {
+  accent-color: #ff4d00;
+  margin: 0;
+}
+
+.role-option.selected {
+  border-color: #ff4d00;
+  background: rgba(255, 243, 237, 0.9);
+  color: #e54b1b;
+  font-weight: 600;
+}
+
+/* =====================================
+   LOGIN OPTIONS
+===================================== */
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 12px;
+}
+
+.remember {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  color: #555;
+  margin: 0 !important;
+}
+
+.remember input {
+  width: 14px;
+  height: 14px;
+  margin: 0 !important;
+  accent-color: #ff4d00;
+}
+
+.login-options a {
+  color: #e54b1b;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-options a:hover {
+  text-decoration: underline;
+}
+
+/* =====================================
+   MAIN BUTTON
+===================================== */
+
+.main-button {
+  width: 100%;
+  height: 43px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 100, 30, 0.9);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.main-button:hover {
+  background: rgba(255, 100, 30, 1);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(255, 61, 0, 0.2);
+}
+
+.main-button:active {
+  transform: translateY(0);
+}
+
+/* =====================================
+   SWITCH TEXT
+===================================== */
+
+.switch-text {
+  text-align: center;
+  margin-top: 14px;
+  color: #777;
+  font-size: 12px;
+}
+
+.switch-button {
+  border: none;
+  background: transparent;
+  color: #e54b1b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 4px;
+  padding: 0;
+}
+
+.switch-button:hover {
+  color: #ff3d00;
+  text-decoration: underline;
+}
+
+/* =====================================
+   REGISTER FORM
+===================================== */
+
+.register-content {
+  max-width: 360px;
+}
+
+.register-content h1 {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.register-content .subtitle {
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.register-content form > label {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.register-content input[type="text"],
+.register-content input[type="email"],
+.register-content input[type="password"] {
+  height: 38px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.register-content .password-box {
+  margin-bottom: 8px;
+}
+
+.register-content .role-container {
+  margin-bottom: 11px;
+}
+
+.register-content .role-option {
+  height: 36px;
+  font-size: 12px;
+}
+
+.register-content .main-button {
+  height: 40px;
+  font-size: 13px;
+}
+
+.register-content .switch-text {
+  margin-top: 10px;
+}
+
+/* =====================================
+   INLINE LOGIN NOTIFICATIONS
+   MATCHES ADMIN LOGIN DESIGN
+===================================== */
+
+.login-message {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 15px;
+  margin: 14px 0 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  animation: loginMessageSlide 0.3s ease both;
+}
+
+.login-message-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ERROR MESSAGE */
+
+.login-message.error {
+  color: #c24135;
+  background: #fff5f3;
+  border: 1px solid #f8d7d1;
+  box-shadow: 0 3px 10px rgba(194, 65, 53, 0.05);
+}
+
+.login-message.error .message-icon {
+  color: #ffffff;
+  background: #e77969;
+}
+
+/* SUCCESS MESSAGE */
+
+.login-message.success {
+  color: #21845a;
+  background: #f0faf4;
+  border: 1px solid #ccebd8;
+  box-shadow: 0 3px 10px rgba(33, 132, 90, 0.05);
+}
+
+.login-message.success .message-icon {
+  color: #ffffff;
+  background: #42a878;
+}
+
+/* MESSAGE ICON */
+
+.message-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* CLOSE BUTTON */
+
+.login-message-close {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 3px;
+}
+
+.login-message-close:hover {
+  opacity: 0.7;
+}
+
+/* ANIMATION */
+
+@keyframes loginMessageSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   TABLET / MOBILE
+===================================== */
+
+@media (max-width: 850px) {
+  .login-page {
+    padding: 15px;
+  }
+
+  .auth-container {
+    width: 100%;
+    max-width: 450px;
+    height: 570px;
+  }
+
+  .info-panel {
+    display: none;
+  }
+
+  .form-panel {
+    width: 100%;
+    height: 570px;
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .register-mode .form-panel {
+    transform: none;
+  }
+
+  .form-content {
+    width: calc(100% - 55px);
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 500px) {
+  .login-page {
+    padding: 10px;
+  }
+
+  .auth-container {
+    height: 590px;
+    border-radius: 18px;
+  }
+
+  .form-panel {
+    height: 590px;
+  }
+
+  .form-content {
+    width: calc(100% - 40px);
+  }
+
+  .form-content h1 {
+    font-size: 25px;
+  }
+
+  .role-container {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .role-option {
+    height: 38px;
+  }
+
+  .login-message {
+    padding: 10px 12px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+}
